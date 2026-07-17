@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://d0sm8embrujpc"]
+
+[ext_resource type="Script" uid="uid://bk6h44ha3e2rs" path="res://src/core/main_game.gd" id="1_avv2o"]
+[ext_resource type="PackedScene" uid="uid://cyluglrylg1f8" path="res://src/debug/DebugOverlay.tscn" id="2_ukt3u"]
+
+[node name="MainGame" type="Node" unique_id=769937576]
+process_mode = 3
+script = ExtResource("1_avv2o")
+
+[node name="Systems" type="Node" parent="." unique_id=925263851]
+
+[node name="GameRoot" type="Node2D" parent="." unique_id=1563024837]
+process_mode = 1
+
+[node name="BoardRoot" type="Node2D" parent="GameRoot" unique_id=1201403029]
+unique_name_in_owner = true
+
+[node name="CardRoot" type="Node2D" parent="GameRoot" unique_id=1995617627]
+unique_name_in_owner = true
+
+[node name="EffectRoot" type="Node2D" parent="GameRoot" unique_id=1364631411]
+unique_name_in_owner = true
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=260100191]
+process_mode = 1
+layer = 10
+
+[node name="HudRoot" type="Control" parent="HudLayer" unique_id=1850161278]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=348461601]
+process_mode = 2
+layer = 20
+
+[node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=1197993664]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1673506974]
+process_mode = 3
+layer = 100
+
+[node name="TransitionRoot" type="Control" parent="TransitionLayer" unique_id=287783402]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1646550657]
+process_mode = 3
+layer = 128
+
+[node name="DebugRoot" type="Control" parent="DebugLayer" unique_id=1526722360]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="DebugOverlay" parent="DebugLayer/DebugRoot" unique_id=920615677 instance=ExtResource("2_ukt3u")]
+layout_mode = 1
